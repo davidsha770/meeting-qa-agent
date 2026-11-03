@@ -1,0 +1,6 @@
+2026-03-02 | Sprint planning | Participants: Dana, Yossi, Maya | Decided to postpone the payments feature to April. Maya owns the migration task.
+2026-03-05 | Design review | Participants: Dana, Omer | Approved the new onboarding flow. Budget for user research: 12,000 NIS.
+2026-03-09 | Customer sync with Acme | Participants: Yossi, Noa, Acme team (3 people) | Acme asked for an SSO integration by end of May. Yossi promised a written estimate by March 16.
+2026-03-12 | Weekly standup | Participants: Dana, Yossi, Maya, Omer | Server costs rose 18% in February. Omer will investigate the logging volume.
+2026-03-16 | Budget meeting | Participants: Dana, Noa | Total Q2 budget set to 240,000 NIS. Hiring of one backend developer approved.
+2026-03-19 | Retrospective | Participants: Dana, Yossi, Maya, Omer, Noa | Main complaint: too many meetings. Agreed to cancel the Thursday sync.
