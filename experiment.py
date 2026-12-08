@@ -15,8 +15,8 @@ from step3 import SYSTEM3, State, after_verify, numbers_in, tools, verify
 RUNS = 5
 RESULTS = "results.jsonl"
 REFUSAL = re.compile(
-    r"(do|does|did|could|can|would) ?n[o']t|not (found|mentioned|specified|available|included|recorded|present|explicitly|provided|contain|in the)"
-    r"|no (information|mention|details|data|record|specific|meeting|salary)|there (is|are) no|unable to find|isn't|aren't"
+    r"(do|does|did|could|can|would) ?n[o']t|\bnot (found|mentioned|specified|available|included|recorded|present|explicitly|provided|contain|in the)"
+    r"|\bno (information|mention|details|data|record|specific|meeting|salary)|there (is|are) no|unable to find|isn't|aren't"
     r"|לא נמצא|אין מידע|לא מצאתי|לא מוזכר|אין אזכור|לא צוין|אין פרטים|אין נתונים|לא קיים",
     re.I,
 )

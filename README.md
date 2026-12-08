@@ -40,21 +40,43 @@ START -> agent <-> tools
 
 ## What the experiment showed
 
-On these 10 questions the agent was already right 94-100% of the time in every variant, and it never made up
-a fact, so the verifier had almost nothing to fix. It sent the agent back in 1 of 50 runs on the full prompt and
-0 of 50 on the weak one. The small differences between variants are noise, not an effect of verification.
+| Variant | Prompt | `verify` | Graded correct |
+|---|---|---|---|
+| `baseline` | full | no | 50/50 (100%) |
+| `verify` | full | yes | 48/50 (96%) |
+| `weak_baseline` | weak | no | 50/50 (100%) |
+| `weak_verify` | weak | yes | 49/50 (98%) |
+
+On these 10 questions every variant was right 96-100% of the time, so the verifier had almost nothing to fix.
+It sent the agent back in 1 of 50 runs on the full prompt and 0 of 50 on the weak one. The small differences
+between variants are noise, not an effect of verification.
+
+The three answers graded wrong:
+
+- `verify`, question 5: the one time the verifier stepped in. The agent had worked out 80,000 without the
+  calculator, the verifier did not find that number, and the agent dropped it from a correct answer.
+- `verify`, question 7: a correct refusal ("not directly mentioned") that the refusal regex still misses.
+- `weak_verify`, question 2: a real error. The agent said nothing was decided about the payments feature.
+
+The `fabricated` field in the results flags 19 answers. All 19 flags are the number 80,000 on question 5, which is
+the correct answer (240,000 / 3): the grader flags any number that is in neither the file nor the question, so a
+computed result counts too. No made-up number appeared. The grader does not check names.
 
 Two things that did matter along the way:
 
 - **A crude verifier hurts.** The first version flagged capitalized words at the start of sentences as "unknown
   names", rejected correct answers, and the agent gave in and replied that the information was missing.
 - **The checker needs checking too.** A refusal regex that was too narrow produced fake failures and a fake improvement.
+  Later, two invisible backspace characters (`0x08`) were found where `\b` belonged, which disabled two of its
+  patterns and failed 5 more correct answers.
 
 A deterministic check only tests that what was said is in the file. It cannot catch a wrong "there is no information"
 answer. Testing that would need harder questions (false premises, a weaker model) and probably an LLM judge.
 These were not run.
 
-`results_v1.jsonl` holds the first run, made before those two fixes. `results.jsonl` holds the final one.
+`results_v1.jsonl` holds the first run, made before the verifier and regex were first fixed, with its original
+grades. `results.jsonl` holds the final run, regraded from the saved answers after the `0x08` fix (the model was
+not run again).
 
 ## Limitations
 
